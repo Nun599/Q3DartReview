@@ -1,0 +1,52 @@
+/ Temperature converter program with weather descriptions
+void main() {
+  // Variables for temperature values
+  double celsius = 25.0;
+  double fahrenheit = 100.0;
+
+  print('=== Temperature Converter ===');
+
+  // Convert Celsius to Fahrenheit
+  double convertedToF = celsiusToFahrenheit(celsius);
+  print('${celsius}°C = ${convertedToF.toStringAsFixed(1)}°F');
+
+  // Convert Fahrenheit to Celsius
+  double convertedToC = fahrenheitToCelsius(fahrenheit);
+  print('${fahrenheit}°F = ${convertedToC.toStringAsFixed(1)}°C');
+
+  // Describe weather conditions
+  describeWeather(celsius);
+  describeWeather(convertedToC);
+}
+
+// Function to convert Celsius to Fahrenheit
+double celsiusToFahrenheit(double celsius) {
+  // Formula: F = (C × 9/5) + 32
+  return (celsius * 9 / 5) + 32;
+}
+
+// Function to convert Fahrenheit to Celsius
+double fahrenheitToCelsius(double fahrenheit) {
+  // Formula: C = (F - 32) × 5/9
+  return (fahrenheit - 32) * 5 / 9;
+}
+
+// Function to describe weather based on Celsius temperature
+void describeWeather(double celsius) {
+  String description;
+  String activity;
+
+  // Control flow to determine weather description
+  if (celsius < 30) {
+    description = 'Warm and pleasant';
+    activity = 'Great weather for outdoor activities!';
+  } else if (celsius >= 30 && celsius <= 37) {
+    description = 'Hot and humid';
+    activity = 'Stay hydrated and take breaks if outside.';
+  } else {
+    description = 'Extremely hot';
+    activity = 'Avoid outdoor activities during peak hours!';
+  }
+
+  print('${celsius.toStringAsFixed(1)}°C: $description - $activity');
+}
